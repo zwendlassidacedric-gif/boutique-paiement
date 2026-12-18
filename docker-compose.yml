@@ -1,0 +1,39 @@
+# Déploiement sur un serveur (VPS) avec HTTPS automatique.
+#   1. Le nom de domaine doit pointer vers l'adresse IP du serveur (enregistrement DNS A).
+#   2. Fichier .env à côté de ce fichier, avec au minimum : DOMAIN, ADMIN_PASSWORD, SESSION_SECRET (+ e-mails, paiement).
+#   3. docker compose up -d --build
+services:
+  boutique:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATABASE_PATH: /app/data/boutique.db
+      TRUST_PROXY: "true"
+      BASE_URL: https://${DOMAIN:?Définissez DOMAIN dans le fichier .env (ex. DOMAIN=boutique.example.com)}
+    volumes:
+      - boutique-data:/app/data
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - boutique
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  boutique-data:
+  caddy-data:
+  caddy-config:

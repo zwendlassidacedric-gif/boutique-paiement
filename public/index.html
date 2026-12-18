@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boutique</title>
+  <meta name="description" content="Boutique en ligne — paiement sécurisé par carte bancaire ou Mobile Money.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4532a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/shop.js" defer></script>
+</head>
+<body>
+  <a class="visually-hidden" href="#catalogue">Aller au catalogue</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span><span data-shop-name>Boutique</span></a>
+      <button class="cart-button" type="button" data-open-cart aria-controls="cart" aria-expanded="false">
+        <span data-icon="cart"></span><span class="label">Panier</span>
+        <span class="badge" data-cart-count hidden>0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <p class="eyebrow">Objets choisis avec soin</p>
+        <h1>Des essentiels bien faits, livrés chez vous.</h1>
+        <p class="lead">Payez par carte bancaire ou Mobile Money, en toute sécurité. <span data-free-shipping></span></p>
+      </div>
+      <ul class="trust">
+        <li><span data-icon="lock"></span>Paiement sécurisé et chiffré</li>
+        <li><span data-icon="phone"></span>Carte bancaire &amp; Mobile Money</li>
+        <li><span data-icon="truck"></span>Livraison suivie</li>
+      </ul>
+    </section>
+
+    <section class="container catalog" id="catalogue" aria-labelledby="catalogue-title">
+      <div class="catalog-head">
+        <h2 id="catalogue-title">Catalogue</h2>
+        <div class="filters" role="toolbar" aria-label="Filtrer par catégorie" data-filters></div>
+      </div>
+      <div class="grid" data-grid aria-live="polite">
+        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <span>© <span data-year></span> <span data-shop-name>Boutique</span></span>
+      <span>Paiements sécurisés · Aucune donnée bancaire stockée sur nos serveurs</span>
+    </div>
+  </footer>
+
+  <dialog data-product-dialog aria-label="Fiche produit"></dialog>
+
+  <div class="scrim" data-scrim hidden></div>
+  <aside id="cart" class="drawer" aria-label="Panier" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>Votre panier</h2>
+      <button class="icon-btn" type="button" data-close-cart aria-label="Fermer le panier"><span data-icon="close"></span></button>
+    </div>
+    <div class="drawer-body" data-cart-lines></div>
+    <div class="drawer-foot" data-cart-foot></div>
+  </aside>
+</body>
+</html>

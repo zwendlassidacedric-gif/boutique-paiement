@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f1d1a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin">
+  <section class="login" data-login hidden>
+    <form class="panel login-card" data-login-form>
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <h1>Administration</h1>
+      <p class="muted" data-shop-name>Boutique</p>
+      <div class="form-error" role="alert" data-login-error hidden></div>
+      <label class="field">Mot de passe<input type="password" name="password" autocomplete="current-password" required autofocus></label>
+      <button class="btn btn-block" type="submit">Se connecter</button>
+    </form>
+  </section>
+
+  <div class="admin-app" data-app hidden>
+    <header class="admin-top">
+      <div class="container admin-top-inner">
+        <a class="brand" href="#tableau"><span class="brand-mark" aria-hidden="true">✦</span><span data-shop-name>Boutique</span><span class="admin-tag">Admin</span></a>
+        <nav class="admin-nav" aria-label="Sections">
+          <a href="#tableau" data-nav="tableau">Tableau de bord</a>
+          <a href="#commandes" data-nav="commandes">Commandes</a>
+          <a href="#produits" data-nav="produits">Produits</a>
+        </nav>
+        <div class="admin-tools">
+          <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">Voir la boutique</a>
+          <button class="btn btn-ghost btn-sm" type="button" data-logout>Déconnexion</button>
+        </div>
+      </div>
+    </header>
+    <main class="container admin-main" data-view></main>
+  </div>
+
+  <dialog class="admin-dialog" data-dialog></dialog>
+</body>
+</html>

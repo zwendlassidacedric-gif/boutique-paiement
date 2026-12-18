@@ -1,0 +1,70 @@
+# Blueprint Render : https://render.com/docs/blueprint-spec
+# Render → New → Blueprint → choisir ce dépôt. Les variables marquées « sync: false »
+# sont demandées à la création (rien de secret n'est écrit dans ce fichier).
+services:
+  - type: web
+    name: boutique
+    runtime: node
+    # Offre payante obligatoire : le disque persistant (la base SQLite) et l'envoi SMTP
+    # ne sont pas disponibles sur l'offre gratuite de Render.
+    plan: starter
+    region: frankfurt
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    disk:
+      name: boutique-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /var/data/boutique.db
+      - key: TRUST_PROXY
+        value: "true"
+      # --- Boutique
+      - key: SHOP_NAME
+        sync: false
+      - key: SHOP_CURRENCY
+        value: XOF
+      - key: SHOP_COUNTRY
+        value: CI
+      - key: SHOP_TIMEZONE
+        value: Africa/Abidjan
+      - key: SHIPPING_FEE
+        value: "2000"
+      - key: FREE_SHIPPING_FROM
+        value: "40000"
+      # --- Administration
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      # --- E-mails (Gmail : mot de passe d'application, voir DEPLOIEMENT.md)
+      - key: MAIL_FROM
+        sync: false
+      - key: SHOP_NOTIFY_EMAIL
+        sync: false
+      - key: SMTP_HOST
+        value: smtp.gmail.com
+      - key: SMTP_PORT
+        value: "465"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      # --- Paiement
+      # Mode test désactivé : passez-le à true le temps d'une démonstration, jamais avec de vrais clients.
+      - key: SANDBOX_ENABLED
+        value: "false"
+      - key: SANDBOX_WEBHOOK_SECRET
+        generateValue: true
+      - key: CINETPAY_API_KEY
+        sync: false
+      - key: CINETPAY_SITE_ID
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false

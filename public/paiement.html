@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paiement</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4532a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="/js/common.js" defer></script>
+  <script src="/js/checkout.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span><span data-shop-name>Boutique</span></a>
+      <a class="back-link" href="/?panier"><span data-icon="back"></span>Modifier le panier</a>
+    </div>
+  </header>
+
+  <main class="container checkout">
+    <form class="panel" data-checkout-form novalidate>
+      <h1>Finaliser la commande</h1>
+      <p class="muted">Tous les champs sont obligatoires, sauf mention contraire.</p>
+      <div class="form-error" role="alert" data-form-error hidden></div>
+
+      <fieldset>
+        <legend><span class="step">1</span>Vos coordonnées</legend>
+        <div class="fields">
+          <label class="field full">Nom complet<input name="name" autocomplete="name" required minlength="2" maxlength="100"></label>
+          <label class="field">E-mail<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+          <label class="field">Téléphone<input name="phone" type="tel" autocomplete="tel" required maxlength="25">
+            <span class="help">Utile au livreur et au paiement Mobile Money.</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">2</span>Livraison</legend>
+        <div class="fields">
+          <label class="field full">Adresse<input name="address" autocomplete="street-address" required maxlength="200"></label>
+          <label class="field">Ville<input name="city" autocomplete="address-level2" required maxlength="100"></label>
+          <label class="field"><span>Code postal <span class="help">(facultatif)</span></span><input name="postalCode" autocomplete="postal-code" maxlength="20"></label>
+          <label class="field full">Pays<select name="country" autocomplete="country" required data-countries></select></label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="step">3</span>Moyen de paiement</legend>
+        <div class="pay-options" role="radiogroup" data-providers></div>
+      </fieldset>
+
+      <button class="btn btn-accent btn-block btn-lg" type="submit" data-submit><span data-icon="lock"></span><span data-submit-label>Payer</span></button>
+      <p class="secure-note"><span data-icon="lock"></span>Vous allez être redirigé vers une page de paiement sécurisée. Aucune donnée bancaire ne transite par nos serveurs.</p>
+    </form>
+
+    <aside class="panel summary" aria-labelledby="summary-title">
+      <h2 id="summary-title">Récapitulatif</h2>
+      <div data-summary-lines></div>
+      <dl class="totals" data-summary-totals></dl>
+    </aside>
+  </main>
+</body>
+</html>
