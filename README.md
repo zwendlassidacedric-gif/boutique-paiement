@@ -10,6 +10,10 @@ Application e-commerce complète, de la vitrine au back-office, avec un **module
 
 La boutique est en **francs CFA** par défaut (XOF, Côte d'Ivoire ; XAF possible), avec **e-mails de confirmation** de commande et un guide de **mise en ligne** : [DEPLOIEMENT.md](DEPLOIEMENT.md).
 
+[![Déployer sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/zwendlassidacedric-gif/boutique-paiement)
+
+Le bouton crée la boutique sur Render à partir de `render.yaml`. Render demande alors le mot de passe d'administration, l'adresse Gmail et son mot de passe d'application, et les clés CinetPay. Le détail est dans [DEPLOIEMENT.md](DEPLOIEMENT.md), section 4.
+
 Stack : **Node.js 22 + Express 5 + SQLite** (module `node:sqlite` intégré à Node, aucune base à installer) et un front en HTML/CSS/JS sans étape de compilation. Trois dépendances : `express`, `stripe` et `nodemailer`.
 
 ---

@@ -77,8 +77,12 @@ Les e-mails sont enregistrés en base au moment du paiement, puis envoyés. En c
 
 Le fichier `render.yaml` décrit tout le service (Blueprint).
 
-1. Créez un compte sur [render.com](https://render.com) et reliez votre compte GitHub.
-2. **New → Blueprint**, choisissez votre dépôt. Render lit `render.yaml`.
+1. Créez un compte sur [render.com](https://render.com) et ajoutez un moyen de paiement (offre Starter).
+2. Cliquez sur ce bouton, qui ouvre Render avec ce dépôt et lit `render.yaml` :
+
+   [![Déployer sur Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/zwendlassidacedric-gif/boutique-paiement)
+
+   Autre possibilité : **New → Blueprint** dans Render, puis choisissez le dépôt.
 3. Render demande les valeurs secrètes :
    - `SHOP_NAME` : le nom de votre boutique ;
    - `ADMIN_PASSWORD` : 12 caractères minimum, à garder pour vous ;
