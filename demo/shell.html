@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique en ligne FCFA — démo interactive</title>
+<meta name="claude:search" content="Démo interactive d’une boutique en ligne en francs CFA : catalogue, panier, paiement de test par carte bancaire ou Mobile Money, suivi de commande, e-mails de confirmation et espace gérant. On ajoute des articles, on paie avec un code de test, puis on suit la commande jusqu’à l’expédition depuis le back-office. Boutique e-commerce aux tons crème et terre cuite, avec tableau de bord marchand.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b4532a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css" id="css-base">
+<link rel="stylesheet" href="css/admin.css" id="css-admin" media="not all">
+<link rel="stylesheet" href="css/sandbox.css" id="css-passerelle" media="not all">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<div class="demo-bar">
+  <div class="demo-bar-inner">
+    <p class="demo-bar-note"><strong>Démo interactive</strong> · données fictives<span class="demo-long">, aucun paiement ni e-mail réel</span> · code Mobile Money : <strong>123456</strong></p>
+    <nav class="demo-bar-nav" aria-label="Parties de la démo">
+      <a href="#boutique" data-demo-nav="boutique">Boutique</a>
+      <a href="#tableau" data-demo-nav="admin">Espace gérant</a>
+      <a href="#boite-mail" data-demo-nav="courrier">E-mails <span class="demo-count" data-mail-count></span></a>
+      <button type="button" data-demo-help aria-expanded="false" aria-controls="demo-help">Mode d’emploi</button>
+    </nav>
+  </div>
+  <div class="demo-help" id="demo-help" data-demo-help-panel hidden>
+    <div class="demo-bar-inner demo-help-inner">
+      <ol>
+        <li>Ajoutez un article au panier, puis cliquez sur <strong>Passer au paiement</strong>.</li>
+        <li>Cliquez sur <strong>Remplir avec un client de test</strong>, puis sur <strong>Payer</strong>.</li>
+        <li>Sur la page de paiement de test : onglet <strong>Mobile Money</strong>, un opérateur, n’importe quel numéro, puis le code <strong>123456</strong>. Ou la carte <strong>4242 4242 4242 4242</strong>.</li>
+        <li>La commande est confirmée. Le client et le gérant ont reçu un e-mail : onglet <strong>E-mails</strong>.</li>
+        <li>Dans l’<strong>Espace gérant</strong>, ouvrez la commande et cliquez sur <strong>Marquer comme expédiée</strong> : le client reçoit l’avis d’expédition.</li>
+      </ol>
+      <div class="demo-help-side">
+        <p>En ligne, la même boutique encaisse via CinetPay (Orange Money, MTN, Moov, Wave et cartes), envoie ses e-mails par Gmail et tourne sur Render. Mot de passe de l’espace gérant dans la démo : <strong>demo</strong>.</p>
+        <button type="button" class="demo-link" data-demo-reset>Réinitialiser la démo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="demo-page" data-page="boutique">
+<!--BOUTIQUE-->
+</div>
+
+<div class="demo-page" data-page="paiement" hidden>
+<!--PAIEMENT-->
+</div>
+
+<div class="demo-page" data-page="passerelle" hidden>
+  <div class="test-banner">MODE TEST — aucun paiement réel · n’entrez jamais une vraie carte</div>
+  <main class="pay-shell" data-gateway></main>
+</div>
+
+<div class="demo-page" data-page="commande" hidden>
+<!--COMMANDE-->
+</div>
+
+<div class="demo-page" data-page="admin" hidden>
+<!--ADMIN-->
+</div>
+
+<div class="demo-page" data-page="courrier" hidden>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#boutique"><span class="brand-mark" aria-hidden="true">✦</span><span data-shop-name>Boutique</span></a>
+      <a class="back-link" href="#boutique"><span data-icon="back"></span>Retour à la boutique</a>
+    </div>
+  </header>
+  <main class="container demo-mail">
+    <div class="demo-mail-head">
+      <h1>E-mails envoyés</h1>
+      <p class="muted">Confirmation de commande au client, alerte « nouvelle commande » au gérant, avis d’expédition et de remboursement. En ligne, ces messages partent réellement par Gmail.</p>
+      <div class="filters" role="toolbar" aria-label="Filtrer les e-mails" data-mail-filters></div>
+    </div>
+    <div class="demo-mail-grid">
+      <section class="panel demo-mail-list" aria-label="Liste des e-mails" data-mail-list></section>
+      <section class="demo-mail-view" aria-label="E-mail sélectionné" data-mail-view></section>
+    </div>
+  </main>
+</div>
+
+<dialog class="demo-dialog" data-demo-preview aria-label="Aperçu de l’e-mail">
+  <div class="demo-dialog-head">
+    <h2>Aperçu de l’e-mail</h2>
+    <button type="button" class="demo-btn" data-demo-preview-close>Fermer</button>
+  </div>
+  <div class="demo-dialog-body" data-demo-preview-body></div>
+</dialog>
+
+<dialog class="demo-dialog demo-confirm" data-demo-confirm aria-label="Confirmation">
+  <p data-demo-confirm-text></p>
+  <div class="demo-actions">
+    <button type="button" class="demo-btn" data-demo-confirm-cancel>Annuler</button>
+    <button type="button" class="demo-btn primary" data-demo-confirm-ok>Confirmer</button>
+  </div>
+</dialog>
+
+<script src="js/modules-serveur.js"></script>
+<script src="js/serveur-demo.js"></script>
+<script src="js/common.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/order.js"></script>
+<script src="js/passerelle.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/interface-demo.js"></script>
+</body>
+</html>

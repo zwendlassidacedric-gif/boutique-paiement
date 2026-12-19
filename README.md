@@ -51,6 +51,14 @@ Pour les cartes : n'importe quelle date future et n'importe quel CVC à 3 chiffr
 
 **Mobile Money** : choisissez un opérateur et un numéro, puis saisissez le code `123456`. Un numéro qui se termine par `0000` simule un solde insuffisant.
 
+### Démo autonome (sans serveur)
+
+```bash
+npm run demo
+```
+
+Cette commande produit `demo/dist/`, une version de la boutique qui tourne entièrement dans le navigateur. Elle reprend les vraies pages et le vrai code des montants, des contrôles et des e-mails, mais remplace le serveur par un serveur simulé en mémoire. On y trouve la boutique, le paiement de test (carte et Mobile Money), le suivi de commande, l'espace gérant (mot de passe `demo`) et une boîte de réception qui affiche les e-mails envoyés. Aucun paiement ni e-mail réel. Le dossier se dépose tel quel sur n'importe quel hébergement de fichiers statiques.
+
 ---
 
 ## Fonctionnalités

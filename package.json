@@ -12,7 +12,8 @@
     "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
     "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/**/*.test.js\"",
     "verifier": "node --disable-warning=ExperimentalWarning scripts/verifier.js",
-    "sauvegarde": "node --disable-warning=ExperimentalWarning scripts/sauvegarde.js"
+    "sauvegarde": "node --disable-warning=ExperimentalWarning scripts/sauvegarde.js",
+    "demo": "node --disable-warning=ExperimentalWarning scripts/demo.js"
   },
   "dependencies": {
     "express": "^5.3.0",
